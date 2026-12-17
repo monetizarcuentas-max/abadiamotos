@@ -124,7 +124,17 @@ export default function MediaLightbox({
           className="relative flex max-h-full max-w-5xl flex-col items-center justify-center"
           onClick={(e) => e.stopPropagation()}
         >
-          {activeItem.imageUrl && !imgError ? (
+          {activeItem.videoUrl ? (
+            <video
+              key={activeItem.videoUrl}
+              src={activeItem.videoUrl}
+              poster={activeItem.posterUrl}
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[72vh] w-auto max-w-full rounded-lg border border-white/10 bg-black shadow-2xl"
+            />
+          ) : activeItem.imageUrl && !imgError ? (
             <img
               src={activeItem.imageUrl}
               alt={activeItem.title}
@@ -144,7 +154,7 @@ export default function MediaLightbox({
               <p className="mt-1 text-xs text-neutral-300">
                 Ruta esperada:{' '}
                 <code className="font-mono text-[#EF4444]">
-                  {activeItem.imageUrl || '/media/...'}
+                  {activeItem.imageUrl || activeItem.videoUrl || '/media/...'}
                 </code>
               </p>
             </div>

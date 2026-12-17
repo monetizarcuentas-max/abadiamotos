@@ -17,6 +17,7 @@ const FILTER_OPTIONS: { id: FilterValue; label: string }[] = [
   { id: 'all', label: 'Todo' },
   { id: 'feed', label: 'Feed' },
   { id: 'reel', label: 'Reels' },
+  { id: 'evento', label: 'Eventos Navi' },
   { id: 'historia', label: 'Historias' },
   { id: 'whatsapp', label: 'WhatsApp' },
   { id: 'impreso', label: 'Impresos' },
@@ -32,6 +33,7 @@ export default function App() {
     const counts: Record<Channel, number> = {
       feed: 0,
       reel: 0,
+      evento: 0,
       historia: 0,
       whatsapp: 0,
       impreso: 0,
@@ -56,13 +58,7 @@ export default function App() {
   }, [filteredItems]);
 
   const lightboxGalleryItems = useMemo(
-    () =>
-      filteredItems.filter(
-        (item) =>
-          item.channel === 'historia' ||
-          item.channel === 'whatsapp' ||
-          item.channel === 'impreso'
-      ),
+    () => filteredItems.filter((item) => Boolean(item.imageUrl || item.videoUrl)),
     [filteredItems]
   );
 
@@ -122,7 +118,7 @@ export default function App() {
           </div>
 
           {/* Tarjetas de resumen numérico automático por canal */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             <button
               type="button"
               onClick={() => setActiveFilter('all')}
