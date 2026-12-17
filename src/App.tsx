@@ -6,7 +6,6 @@ import {
   CHANNEL_META,
   CHANNELS_LIST,
   Channel,
-  MONTHS_ORDER,
   POSTS_DATA,
   REPORT_CONFIG,
   ReportItem,
@@ -48,10 +47,11 @@ export default function App() {
     return POSTS_DATA.filter((item) => item.channel === activeFilter);
   }, [activeFilter]);
 
-  const groupedByMonth = useMemo(() => {
-    return MONTHS_ORDER.map((month) => ({
-      month,
-      items: filteredItems.filter((item) => item.month === month),
+  const groupedByCategory = useMemo(() => {
+    return CHANNELS_LIST.map((channel) => ({
+      channel,
+      meta: CHANNEL_META[channel],
+      items: filteredItems.filter((item) => item.channel === channel),
     })).filter((group) => group.items.length > 0);
   }, [filteredItems]);
 
@@ -204,15 +204,15 @@ export default function App() {
           <p className="hidden text-xs font-medium text-[#4B5563] tabular-nums md:block">
             {filteredItems.length}{' '}
             {filteredItems.length === 1 ? 'pieza publicada' : 'piezas publicadas'}{' '}
-            · {groupedByMonth.length}{' '}
-            {groupedByMonth.length === 1 ? 'mes' : 'meses'}
+            · {groupedByCategory.length}{' '}
+            {groupedByCategory.length === 1 ? 'categoría' : 'categorías'}
           </p>
         </div>
       </div>
 
-      {/* Línea de Tiempo Vertical Agrupada por Mes */}
+      {/* Contenidos Agrupados por Categoría */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-        {groupedByMonth.length === 0 ? (
+        {groupedByCategory.length === 0 ? (
           <div className="mx-auto max-w-lg rounded-xl border border-[#E5E7EB] bg-white p-10 text-center shadow-sm">
             <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-[#111111]">
               Sin piezas en este canal
@@ -231,56 +231,46 @@ export default function App() {
             </button>
           </div>
         ) : (
-          <div className="relative">
-            {/* Riel vertical de la línea de tiempo */}
-            <div
-              aria-hidden="true"
-              className="absolute bottom-4 left-[15px] top-4 w-0.5 bg-[#D1D5DB] sm:left-[19px]"
-            />
-
-            <div className="space-y-12">
-              {groupedByMonth.map(({ month, items }) => (
-                <section
-                  key={month}
-                  aria-labelledby={`month-${month}`}
-                  className="relative pl-10 sm:pl-14"
-                >
-                  {/* Nodo rojo Honda de la línea de tiempo */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute left-0 top-1 flex h-8 w-8 items-center justify-center rounded-full border-4 border-[#F3F4F6] bg-[#DC2626] shadow-xs sm:h-10 sm:w-10"
-                  >
-                    <span className="h-2.5 w-2.5 rounded-full bg-white" />
-                  </div>
-
-                  {/* Encabezado del Mes */}
-                  <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5E7EB] pb-3">
+          <div className="space-y-12">
+            {groupedByCategory.map(({ channel, meta, items }) => (
+              <section
+                key={channel}
+                aria-labelledby={`category-${channel}`}
+              >
+                {/* Encabezado de Categoría */}
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-3">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="h-6 w-1.5 rounded-full"
+                      style={{ backgroundColor: meta.accentHex }}
+                      aria-hidden="true"
+                    />
                     <h2
-                      id={`month-${month}`}
+                      id={`category-${channel}`}
                       className="font-display text-2xl font-extrabold uppercase tracking-wide text-[#111111] sm:text-3xl"
                     >
-                      {month} {REPORT_CONFIG.year}
+                      {meta.label}
                     </h2>
-                    <span className="text-xs font-semibold text-[#4B5563] tabular-nums sm:text-sm">
-                      {items.length}{' '}
-                      {items.length === 1 ? 'contenido' : 'contenidos'}
-                    </span>
                   </div>
+                  <span className="text-xs font-semibold text-[#4B5563] tabular-nums sm:text-sm">
+                    {items.length}{' '}
+                    {items.length === 1 ? 'contenido' : 'contenidos'}
+                  </span>
+                </div>
 
-                  {/* Grilla responsive: 1 columna en móvil, 2 columnas en desktop */}
-                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                    {items.map((item) => (
-                      <MediaCard
-                        key={item.id}
-                        item={item}
-                        activeFilter={activeFilter}
-                        onOpenLightbox={setLightboxItem}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
+                {/* Grilla responsive: 1 columna en móvil, 2 columnas en desktop */}
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  {items.map((item) => (
+                    <MediaCard
+                      key={item.id}
+                      item={item}
+                      activeFilter={activeFilter}
+                      onOpenLightbox={setLightboxItem}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         )}
       </main>
