@@ -1,0 +1,6 @@
+{
+  "name": "Abadia Motos — Reporte Anual 2026",
+  "description": "Reporte anual interactivo de contenidos por canal y línea de tiempo mensual para Abadia Motos, concesionario oficial Honda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
