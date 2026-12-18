@@ -15,8 +15,7 @@ type FilterValue = 'all' | Channel;
 
 const FILTER_OPTIONS: { id: FilterValue; label: string }[] = [
   { id: 'all', label: 'Todo' },
-  { id: 'feed', label: 'Feed' },
-  { id: 'reel', label: 'Reels' },
+  { id: 'feed', label: 'Feed IG' },
   { id: 'evento', label: 'Eventos Navi' },
   { id: 'historia', label: 'Historias' },
   { id: 'whatsapp', label: 'WhatsApp' },
@@ -32,7 +31,6 @@ export default function App() {
   const channelCounts = useMemo(() => {
     const counts: Record<Channel, number> = {
       feed: 0,
-      reel: 0,
       evento: 0,
       historia: 0,
       whatsapp: 0,
@@ -68,23 +66,23 @@ export default function App() {
       <header className="bg-[#111111] text-white border-b-4 border-[#DC2626]">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-              {/* Logo de Abadia Motos (único elemento amarillo de identidad) */}
-              <div className="relative flex h-20 w-44 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-[#1F2937] px-3 py-2 shadow-lg sm:h-24 sm:w-48">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+              {/* Logo de Abadia Motos directo sobre el fondo negro del header */}
+              <div className="shrink-0 self-start sm:self-center">
                 {!logoError ? (
                   <img
                     src={REPORT_CONFIG.logoPath}
                     alt={`${REPORT_CONFIG.dealership} — ${REPORT_CONFIG.brandSubtitle}`}
                     referrerPolicy="no-referrer"
                     onError={() => setLogoError(true)}
-                    className="h-full w-full object-contain"
+                    className="h-16 w-auto max-w-[260px] object-contain sm:h-20 lg:h-24"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center text-center text-[#FFE600]">
-                    <span className="font-display text-2xl font-extrabold leading-none tracking-tight">
+                  <div className="flex flex-col text-left text-[#FFE600]">
+                    <span className="font-display text-4xl font-extrabold leading-none tracking-tight">
                       ABADIA
                     </span>
-                    <span className="mt-0.5 font-display text-xs font-bold tracking-[0.2em]">
+                    <span className="mt-0.5 font-display text-sm font-bold tracking-[0.22em]">
                       MOTOS
                     </span>
                   </div>
@@ -118,7 +116,7 @@ export default function App() {
           </div>
 
           {/* Tarjetas de resumen numérico automático por canal */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <button
               type="button"
               onClick={() => setActiveFilter('all')}

@@ -1,6 +1,5 @@
 export type Channel =
   | 'feed'
-  | 'reel'
   | 'evento'
   | 'historia'
   | 'whatsapp'
@@ -68,17 +67,10 @@ export interface ChannelMeta {
 export const CHANNEL_META: Record<Channel, ChannelMeta> = {
   feed: {
     id: 'feed',
-    label: 'Feed',
-    shortLabel: 'Feed',
+    label: 'Feed IG',
+    shortLabel: 'Feed IG',
     badgeClasses: 'bg-[#111111] text-white border border-[#111111]',
     accentHex: '#111111',
-  },
-  reel: {
-    id: 'reel',
-    label: 'Reels',
-    shortLabel: 'Reels',
-    badgeClasses: 'bg-[#DC2626] text-white border border-[#DC2626]',
-    accentHex: '#DC2626',
   },
   evento: {
     id: 'evento',
@@ -112,7 +104,6 @@ export const CHANNEL_META: Record<Channel, ChannelMeta> = {
 
 export const CHANNELS_LIST: Channel[] = [
   'feed',
-  'reel',
   'evento',
   'historia',
   'whatsapp',
@@ -123,7 +114,7 @@ export const CHANNELS_LIST: Channel[] = [
  * Publicaciones reales del Reporte Anual 2026 — Honda Navi (Abadia Motos).
  */
 export const POSTS_DATA: ReportItem[] = [
-  // --- FEED ---
+  // --- FEED IG ---
   {
     id: 'ig-01',
     month: 'Enero',
@@ -132,13 +123,11 @@ export const POSTS_DATA: ReportItem[] = [
     title: 'Publicación Feed — Honda Navi',
     instagramUrl: 'https://www.instagram.com/p/DTdMIFKFSKt/',
   },
-
-  // --- REELS ---
   {
     id: 'ig-05',
     month: 'Septiembre',
     date: '08 Sep 2026',
-    channel: 'reel',
+    channel: 'feed',
     title: 'Reel — Honda Navi',
     instagramUrl: 'https://www.instagram.com/reel/DdB3vx9gBZe/',
   },
@@ -146,7 +135,7 @@ export const POSTS_DATA: ReportItem[] = [
     id: 'ig-06',
     month: 'Noviembre',
     date: '18 Nov 2026',
-    channel: 'reel',
+    channel: 'feed',
     title: 'Reel — Honda Navi',
     instagramUrl: 'https://www.instagram.com/reel/Df5h40Ch0-g/',
   },
@@ -154,7 +143,7 @@ export const POSTS_DATA: ReportItem[] = [
     id: 'ig-07',
     month: 'Noviembre',
     date: '27 Nov 2026',
-    channel: 'reel',
+    channel: 'feed',
     title: 'Reel — Honda Navi',
     instagramUrl: 'https://www.instagram.com/reel/DgQr4mBBQCy/',
   },
@@ -162,7 +151,7 @@ export const POSTS_DATA: ReportItem[] = [
     id: 'ig-08',
     month: 'Diciembre',
     date: '05 Dic 2026',
-    channel: 'reel',
+    channel: 'feed',
     title: 'Reel — Honda Navi',
     instagramUrl: 'https://www.instagram.com/reel/DgkcbTahUcF/',
   },
@@ -170,7 +159,7 @@ export const POSTS_DATA: ReportItem[] = [
     id: 'ig-09',
     month: 'Diciembre',
     date: '11 Dic 2026',
-    channel: 'reel',
+    channel: 'feed',
     title: 'Reel — Honda Navi',
     instagramUrl: 'https://www.instagram.com/reel/Dgz8l0Uht6F/',
   },
@@ -237,6 +226,17 @@ export const POSTS_DATA: ReportItem[] = [
     title: '2do Evento Cápsula — Detalle Honda Navi',
     notes: 'Exhibición de Honda Navi personalizada en boxes durante la jornada.',
     imageUrl: '/media/evento2_9e584405.webp',
+  },
+  {
+    id: 'ev-video-01',
+    month: 'Marzo',
+    date: 'Año 2026 · Eventos Navi',
+    channel: 'evento',
+    title: 'Honda Navi Ploteada — Edición Especial Abadia Motos',
+    notes:
+      'Presentación en salón de unidad customizada con gráfica oficial Abadia Motos / HRC #347 y escape deportivo Yoshimura.',
+    videoUrl: '/media/motoabadia_evento.mp4',
+    posterUrl: '/media/motoabadia_evento_poster.webp',
   },
 
   // --- HISTORIAS ---

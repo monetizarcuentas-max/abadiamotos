@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
   CalendarDays,
-  Camera,
   Clapperboard,
   Image as ImageIcon,
+  Instagram,
   Maximize2,
   MessageCircle,
   Printer,
@@ -21,9 +21,7 @@ interface MediaCardProps {
 function getChannelIcon(channel: Channel) {
   switch (channel) {
     case 'feed':
-      return Camera;
-    case 'reel':
-      return Clapperboard;
+      return Instagram;
     case 'evento':
       return CalendarDays;
     case 'historia':
@@ -83,10 +81,7 @@ export default function MediaCard({
             url={item.instagramUrl || ''}
             title={item.title}
             filterKey={activeFilter}
-            isReel={
-              item.channel === 'reel' ||
-              Boolean(item.instagramUrl?.includes('/reel/'))
-            }
+            isReel={Boolean(item.instagramUrl?.includes('/reel/'))}
           />
         ) : isVideo ? (
           <div className="flex flex-col gap-3">
